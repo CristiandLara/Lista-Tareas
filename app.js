@@ -1,9 +1,14 @@
 require('dotenv').config();
 
+const dns = require('node:dns');
 const express = require('express');
 const mongoose = require('mongoose');
 const path = require('node:path');
 const taskRoutes = require('./routes/taskRoutes');
+
+if (process.env.MONGODB_DNS_SERVER) {
+    dns.setServers([process.env.MONGODB_DNS_SERVER]);
+}
 
 const app = express();
 const port = process.env.PORT || 3000;
